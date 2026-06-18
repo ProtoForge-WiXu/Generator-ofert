@@ -86,6 +86,8 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
 .fg label{font-size:.57rem;font-family:var(--fm);color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 .fg input{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:4px;font-family:var(--fh);font-size:.76rem;outline:none;transition:.2s}
 .fg input:focus{border-color:var(--accent)}
+.fg textarea{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:4px;font-family:var(--fh);font-size:.76rem;outline:none;transition:.2s;width:100%;box-sizing:border-box}
+.fg textarea:focus{border-color:var(--accent)}
 .nrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:6px 16px;background:var(--surface);border-bottom:1px solid var(--border);font-size:.63rem;font-family:var(--fm);color:var(--muted)}
 .ni{width:58px;background:var(--surface2);border:1px solid var(--border);color:var(--accent2);padding:3px 6px;border-radius:4px;font-family:var(--fm);font-size:.76rem;font-weight:700;outline:none;text-align:center}
 .ni:focus{border-color:var(--accent)}
@@ -138,6 +140,10 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
 .pdf-page{background:#fff;color:#1a1a2e;max-width:210mm;margin:0 auto;padding:14mm 13mm;font-family:Arial,sans-serif;font-size:9pt;box-shadow:0 4px 32px rgba(0,0,0,.5);border-radius:3px}
 .pdf-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4mm}
 .pdf-fi{text-align:right;font-size:7pt;color:#555;line-height:1.5}
+.pdf-hdr-classic{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4mm;padding-bottom:3mm;border-bottom:1px solid #e0e0e0}
+.pdf-hc-col{flex:1;max-width:48%}
+.pdf-fi-left{font-size:7pt;color:#555;line-height:1.5;margin-top:2px}
+.pdf-waznosc{font-size:8pt;color:#555;font-style:italic;margin-top:2mm;margin-bottom:2mm}
 .pdf-title{font-size:13pt;font-weight:700;color:#1a1a2e;margin-bottom:2mm}
 .pdf-meta{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:4mm}
 .pdf-mb{background:#f8f9fa;border-left:3px solid #c0392b;padding:3px 7px;font-size:7pt}
@@ -151,6 +157,9 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
 .pdf-tot strong{color:#ff8c42}
 .pdf-uwagi{font-size:7pt;color:#555;border:1px solid #e0e0e0;padding:5px 8px;border-radius:3px;margin-bottom:4mm}
 .pdf-uwagi strong{display:block;font-size:6.5pt;text-transform:uppercase;color:#999;margin-bottom:2px}
+.pdf-wstep{font-size:8.5pt;color:#333;margin-bottom:4mm;line-height:1.5}
+.pdf-dod{font-size:8pt;color:#333;border-top:1px solid #e0e0e0;padding-top:4mm;margin-top:4mm;line-height:1.5}
+.pdf-dod strong{display:block;font-size:8.5pt;color:#1a1a2e;margin-bottom:2px}
 .pdf-foot{margin-top:4mm;border-top:1px solid #e0e0e0;padding-top:3mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:7pt;color:#888}
 .pdf-sig-line{border-top:1px solid #999;width:105px;margin:13px 0 2px auto}
 
@@ -174,6 +183,7 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
 .sf label{font-size:.57rem;font-family:var(--fm);color:var(--muted)}
 .sf input,.sf textarea,.sf select{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:4px;font-family:var(--fh);font-size:.76rem;outline:none}
 .sf input:focus,.sf textarea:focus{border-color:var(--accent)}
+textarea.autogrow{resize:none;overflow:hidden;min-height:30px;line-height:1.35;font-family:inherit}
 .logo-drop{border:2px dashed var(--border);border-radius:4px;padding:11px;text-align:center;cursor:pointer;color:var(--muted);font-size:.7rem;font-family:var(--fm);transition:.2s;min-height:56px;display:flex;align-items:center;justify-content:center}
 .logo-drop:hover{border-color:var(--accent);color:var(--accent)}
 .logo-drop img{max-height:52px;max-width:170px;object-fit:contain}
@@ -297,7 +307,7 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
     <!-- OFERTA -->
     <div class="tcont active" id="tab-oferta">
       <div class="otop">
-        <div class="fg" style="min-width:190px;flex:2"><label>Klient / Odbiorca</label><input type="text" id="klient" placeholder="Nazwa firmy..." oninput="saveState()"></div>
+        <div class="fg" style="min-width:220px;flex:2"><label>Klient / Odbiorca (dane do oferty)</label><textarea id="klient" rows="1" class="autogrow" placeholder="Nazwa firmy, adres, NIP..." oninput="saveState();autoGrow(this)"></textarea></div>
         <div class="fg"><label>Nr oferty</label><input type="text" id="nrof" oninput="saveState()"></div>
         <div class="fg"><label>Data</label><input type="date" id="datof" oninput="saveState()"></div>
         <div class="fg"><label>Ważna do</label><input type="date" id="wazdo" oninput="saveState()"></div>
@@ -317,6 +327,10 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
           <option value="PLN">PLN</option><option value="EUR">EUR</option>
         </select>
         <div style="margin-left:auto;font-size:.58rem;color:var(--muted)">← kliknij produkt aby dodać</div>
+      </div>
+      <div class="fg" style="margin-bottom:8px">
+        <label>Wstęp / treść nad zestawieniem materiału (opcjonalnie, pojawia się w PDF)</label>
+        <textarea id="wstep" rows="1" class="autogrow" placeholder="Np. opis zakresu prac, wprowadzenie do oferty..." oninput="saveState();autoGrow(this)" style="width:100%"></textarea>
       </div>
       <div class="pwrap">
         <table class="otbl">
@@ -347,9 +361,16 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
         <button class="btn btn-o" onclick="eksportJSON()">📤 JSON</button>
         <button class="btn btn-o" onclick="wyczyscOferte()">🗑 Wyczyść</button>
         <div style="flex:1"></div>
-        <div class="fg" style="min-width:180px;flex:none">
+        <div class="fg" style="min-width:220px;flex:2">
           <label>Uwagi</label>
-          <input type="text" id="uwagi" placeholder="Warunki płatności, termin..." style="font-size:.68rem" oninput="saveState()">
+          <textarea id="uwagi" rows="1" class="autogrow" placeholder="Warunki płatności, termin..." style="font-size:.68rem;width:100%" oninput="saveState();autoGrow(this)"></textarea>
+        </div>
+      </div>
+      <div class="otop" style="margin-top:8px">
+        <div class="fg" style="min-width:160px"><label>Dodatkowa sekcja na końcu oferty — tytuł</label><input type="text" id="dodtytul" placeholder="Np. Warunki gwarancji" oninput="saveState()"></div>
+        <div class="fg" style="min-width:220px;flex:2">
+          <label>Dodatkowa sekcja na końcu oferty — treść</label>
+          <textarea id="dodtresc" rows="1" class="autogrow" placeholder="Dowolny tekst..." oninput="saveState();autoGrow(this)" style="width:100%"></textarea>
         </div>
       </div>
     </div>
@@ -440,6 +461,18 @@ select{background:var(--surface2);border:1px solid var(--border);color:var(--tex
         </div>
 
         <div class="ssec">
+          <h3>📄 Układ oferty PDF</h3>
+          <div class="logopos" style="margin-bottom:0">
+            <button class="lpos pstyle active" data-s="aktualny" onclick="setPdfStyle('aktualny',this)">Obecny</button>
+            <button class="lpos pstyle" data-s="klasyczny" onclick="setPdfStyle('klasyczny',this)">Klasyczny</button>
+          </div>
+          <div style="font-size:.6rem;color:var(--muted);margin-top:6px;line-height:1.4">
+            <strong>Obecny</strong> — nagłówek firmy + dane odbiorcy i nr oferty w osobnych ramkach pod tytułem.<br>
+            <strong>Klasyczny</strong> — dane nadawcy po lewej / odbiorcy po prawej u góry, data w prawym górnym rogu, "Oferta ważna do..." na końcu.
+          </div>
+        </div>
+
+        <div class="ssec">
           <h3>📦 Import / Eksport bazy</h3>
           <div style="display:flex;gap:7px;flex-wrap:wrap">
             <label class="btn btn-o" style="cursor:pointer;font-size:.65rem;padding:5px 11px">
@@ -466,6 +499,7 @@ const CATS0 = ["Akumulatory", "Centrale", "Czujki ciepła", "Czujki dymu", "Czuj
 let oferta = [];
 let activeKat = '';
 let logoPos = 'left', logoSize = 50;
+let pdfStyle = 'aktualny';
 let showKupno = true;
 let noCeny = false;
 
@@ -626,7 +660,14 @@ function updateHdr(){
   g('oc').textContent=oferta.length; g('ot').textContent=fC(ne*(1+vat/100));
 }
 
-function wyczyscOferte(){if(!confirm('Wyczyścić ofertę?'))return;oferta=[];renderOferta();}
+function wyczyscOferte(){
+  if(!confirm('Wyczyścić ofertę?'))return;
+  oferta=[];
+  g('klient').value='';g('nrof').value='';g('temat').value='';g('uwagi').value='';
+  g('wstep').value='';g('dodtytul').value='';g('dodtresc').value='';
+  [g('klient'),g('uwagi'),g('wstep'),g('dodtresc')].forEach(el=>el&&autoGrow(el));
+  renderOferta();
+}
 
 // ── POKAŻ/UKRYJ KUPNO ─────────────────────────────────────────────────────────
 function toggleKupno(){
@@ -660,6 +701,9 @@ function zapiszHistorie(){
     data: g('datof').value,
     wazna: g('wazdo').value,
     uwagi: g('uwagi').value,
+    wstep: g('wstep').value,
+    dodtytul: g('dodtytul').value,
+    dodtresc: g('dodtresc').value,
     narzut: nrzut, vat,
     netto: ne, brutto: ne*(1+vat/100),
     oferta: JSON.parse(JSON.stringify(oferta)),
@@ -702,6 +746,8 @@ function wczytajOferte(id){
   g('nrof').value=e.nr||''; g('klient').value=e.klient||'';
   g('datof').value=e.data||''; g('wazdo').value=e.wazna||'';
   g('temat').value=e.temat||''; g('uwagi').value=e.uwagi||'';
+  g('wstep').value=e.wstep||''; g('dodtytul').value=e.dodtytul||''; g('dodtresc').value=e.dodtresc||'';
+  [g('klient'),g('uwagi'),g('wstep'),g('dodtresc')].forEach(el=>el&&autoGrow(el));
   g('narzut').value=e.narzut||20; g('vat').value=e.vat||23;
   renderOferta(); switchTab('oferta'); toast('Wczytano ofertę ✓');
 }
@@ -710,11 +756,13 @@ function podgladHistorii(id){
   const h=getHistoria(); const e=h.find(x=>x.id===id); if(!e) return;
   // Tymczasowo podmień stan i pokaż PDF
   const prev={oferta:[...oferta],nr:g('nrof').value,klient:g('klient').value,dat:g('datof').value,
-    waz:g('wazdo').value,tem:g('temat').value,uw:g('uwagi').value,n:g('narzut').value,v:g('vat').value};
+    waz:g('wazdo').value,tem:g('temat').value,uw:g('uwagi').value,n:g('narzut').value,v:g('vat').value,
+    wst:g('wstep').value,dt:g('dodtytul').value,dtr:g('dodtresc').value};
   oferta=JSON.parse(JSON.stringify(e.oferta));
   g('nrof').value=e.nr||''; g('klient').value=e.klient||'';
   g('datof').value=e.data||''; g('wazdo').value=e.wazna||'';
   g('temat').value=e.temat||''; g('uwagi').value=e.uwagi||'';
+  g('wstep').value=e.wstep||''; g('dodtytul').value=e.dodtytul||''; g('dodtresc').value=e.dodtresc||'';
   g('narzut').value=e.narzut||20; g('vat').value=e.vat||23;
   switchTab('podglad');
   // Przywróć po chwili
@@ -722,6 +770,7 @@ function podgladHistorii(id){
     oferta=prev.oferta; g('nrof').value=prev.nr; g('klient').value=prev.klient;
     g('datof').value=prev.dat; g('wazdo').value=prev.waz;
     g('temat').value=prev.tem; g('uwagi').value=prev.uw;
+    g('wstep').value=prev.wst; g('dodtytul').value=prev.dt; g('dodtresc').value=prev.dtr;
     g('narzut').value=prev.n; g('vat').value=prev.v;
     recalc();
   },500);
@@ -755,6 +804,9 @@ function genPDF(){
   const klient=g('klient').value, nrof=g('nrof').value, dat=g('datof').value;
   const waz=g('wazdo').value, temat=g('temat').value;
   const uwagi=g('uwagi').value||s.uwagi||'';
+  const wstep=g('wstep').value||'';
+  const dodtytul=g('dodtytul').value||'';
+  const dodtresc=g('dodtresc').value||'';
   let ne=0;
   oferta.forEach(it=>{const ni=it.narzut_ind!==null?it.narzut_ind:nrzut;ne+=it.cena*(1+ni/100)*it.qty;});
   const vatV=ne*vat/100, br=ne+vatV;
@@ -789,22 +841,42 @@ function genPDF(){
     : showKupno
       ? `<thead><tr><th style="width:20px">#</th><th style="width:60px">Nr kat.</th><th>Opis</th><th style="width:22px">Szt</th><th style="width:62px">Cena zakupu</th><th style="width:62px">+Narzut</th><th style="width:66px">Wartość netto</th></tr></thead>`
       : `<thead><tr><th style="width:20px">#</th><th style="width:72px">Nr kat.</th><th>Opis</th><th style="width:26px">Szt</th><th style="width:72px">Cena jedn.</th><th style="width:76px">Wartość netto</th></tr></thead>`;
-  return `<div style="display:flex;justify-content:${la};margin-bottom:3mm">${logoH}</div>
-    <div class="pdf-hdr">
-      <div style="font-size:11pt;font-weight:700;color:#1a1a2e">${esc(s.naz||'')}</div>
-      <div class="pdf-fi">${esc(s.adr||'')}${s.adr?'<br>':''}NIP: ${esc(s.nip||'')}${s.nip?'<br>':''}tel: ${esc(s.tel||'')}${s.tel?' · ':''}${esc(s.mail||'')}${s.mail?'<br>':''}${esc(s.www||'')}</div>
-    </div>
-    <div class="pdf-title">${noCeny?'ZESTAWIENIE MATERIAŁÓW I USŁUG':'OFERTA HANDLOWA'}${temat?' — '+esc(temat):''}</div>
-    <div class="pdf-meta">
-      <div class="pdf-mb"><strong>Odbiorca</strong>${esc(klient||'—')}</div>
-      <div class="pdf-mb"><strong>Nr oferty</strong>${esc(nrof)} · ${datF}${wazF?' · ważna do '+wazF:''}</div>
-    </div>
+  const naglowekBlok = pdfStyle==='klasyczny'
+    ? `<div style="display:flex;justify-content:${la};margin-bottom:3mm">${logoH}</div>
+      <div class="pdf-hdr-classic">
+        <div class="pdf-hc-col">
+          <div style="font-size:11pt;font-weight:700;color:#1a1a2e">${esc(s.naz||'')}</div>
+          <div class="pdf-fi-left">${esc(s.adr||'')}${s.adr?'<br>':''}NIP: ${esc(s.nip||'')}${s.nip?'<br>':''}tel: ${esc(s.tel||'')}${s.tel?' · ':''}${esc(s.mail||'')}${s.mail?'<br>':''}${esc(s.www||'')}</div>
+        </div>
+        <div class="pdf-hc-col" style="text-align:right">
+          <div style="font-size:7.5pt;color:#888;margin-bottom:2px">${datF}</div>
+          <div style="font-size:6.5pt;text-transform:uppercase;color:#999;margin-bottom:1px">Odbiorca</div>
+          <div style="font-size:8pt;color:#333">${escNl(klient)||'—'}</div>
+        </div>
+      </div>
+      <div class="pdf-title">${noCeny?'ZESTAWIENIE MATERIAŁÓW I USŁUG':'OFERTA HANDLOWA'}${temat?' — '+esc(temat):''}${nrof?' nr '+esc(nrof):''}</div>`
+    : `<div style="display:flex;justify-content:${la};margin-bottom:3mm">${logoH}</div>
+      <div class="pdf-hdr">
+        <div style="font-size:11pt;font-weight:700;color:#1a1a2e">${esc(s.naz||'')}</div>
+        <div class="pdf-fi">${esc(s.adr||'')}${s.adr?'<br>':''}NIP: ${esc(s.nip||'')}${s.nip?'<br>':''}tel: ${esc(s.tel||'')}${s.tel?' · ':''}${esc(s.mail||'')}${s.mail?'<br>':''}${esc(s.www||'')}</div>
+      </div>
+      <div class="pdf-title">${noCeny?'ZESTAWIENIE MATERIAŁÓW I USŁUG':'OFERTA HANDLOWA'}${temat?' — '+esc(temat):''}</div>
+      <div class="pdf-meta">
+        <div class="pdf-mb"><strong>Odbiorca</strong>${escNl(klient)||'—'}</div>
+        <div class="pdf-mb"><strong>Nr oferty</strong>${esc(nrof)} · ${datF}${wazF?' · ważna do '+wazF:''}</div>
+      </div>`;
+  const wazDopisek = pdfStyle==='klasyczny' && wazF
+    ? `<div class="pdf-waznosc">Oferta ważna do ${wazF}</div>` : '';
+  return `${naglowekBlok}
+    ${wstep?`<div class="pdf-wstep">${escNl(wstep)}</div>`:''}
     <table class="pdf-tbl">
       ${naglowekTab}
       <tbody>${rows}</tbody>
     </table>
     ${noCeny?'':`<div class="pdf-tot"><span>Netto: <strong>${fC(ne)} ${wal}</strong></span><span>VAT ${vat}%: <strong>${fC(vatV)} ${wal}</strong></span><span>BRUTTO: <strong style="font-size:10.5pt">${fC(br)} ${wal}</strong></span></div>`}
-    ${uwagi?`<div class="pdf-uwagi"><strong>Uwagi</strong>${esc(uwagi)}</div>`:''}
+    ${uwagi?`<div class="pdf-uwagi"><strong>Uwagi</strong>${escNl(uwagi)}</div>`:''}
+    ${dodtresc?`<div class="pdf-dod">${dodtytul?`<strong>${esc(dodtytul)}</strong>`:''}<div>${escNl(dodtresc)}</div></div>`:''}
+    ${wazDopisek}
     <div class="pdf-foot"><div>Wygenerowano ${today}</div><div><div style="font-size:6pt;color:#aaa">Wystawił(a)</div><div class="pdf-sig-line"></div><div>${esc(s.naz||'')}</div></div></div>`;
 }
 
@@ -908,8 +980,14 @@ function dl(c,n,m){const a=document.createElement('a');a.href=URL.createObjectUR
 function saveSet(){
   const s={naz:g('s-naz').value,nip:g('s-nip').value,adr:g('s-adr').value,tel:g('s-tel').value,
     mail:g('s-mail').value,www:g('s-www').value,uwagi:g('s-uwagi').value,
-    logo:window._logo||null,logoPos,logoSize};
+    logo:window._logo||null,logoPos,logoSize,pdfStyle};
   localStorage.setItem('go_settings',JSON.stringify(s));
+}
+function setPdfStyle(st,btn){
+  pdfStyle=st;
+  document.querySelectorAll('.pstyle').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  saveSet();
 }
 function loadSet(){
   const raw=localStorage.getItem('go_settings');
@@ -920,6 +998,7 @@ function loadSet(){
   if(s.logo){window._logo=s.logo;g('logo-drop').innerHTML=`<img src="${s.logo}" style="max-height:52px;object-fit:contain">`;}
   if(s.logoPos){logoPos=s.logoPos;document.querySelectorAll('.lpos').forEach(b=>b.classList.toggle('active',b.dataset.p===logoPos));}
   if(s.logoSize){logoSize=s.logoSize;g('lsz').value=logoSize;g('lszv').textContent=logoSize+'px';}
+  if(s.pdfStyle){pdfStyle=s.pdfStyle;document.querySelectorAll('.pstyle').forEach(b=>b.classList.toggle('active',b.dataset.s===pdfStyle));}
   const sk=localStorage.getItem('go_showkupno');
   if(sk!==null) showKupno=sk==='1';
   g('tgl-kupno').classList.toggle('on',showKupno);
@@ -933,7 +1012,7 @@ function loadSet(){
 function saveState(){
   localStorage.setItem('go_state',JSON.stringify({oferta,nr:g('nrof').value,klient:g('klient').value,
     dat:g('datof').value,waz:g('wazdo').value,tem:g('temat').value,uw:g('uwagi').value,
-    n:g('narzut').value,v:g('vat').value}));
+    n:g('narzut').value,v:g('vat').value,wst:g('wstep').value,dt:g('dodtytul').value,dtr:g('dodtresc').value}));
 }
 function loadState(){
   const br=localStorage.getItem('go_baza');if(br){try{BAZA=JSON.parse(br);}catch(e){}}
@@ -943,6 +1022,8 @@ function loadState(){
     oferta=st.oferta||[];g('nrof').value=st.nr||'';g('klient').value=st.klient||'';
     g('datof').value=st.dat||'';g('wazdo').value=st.waz||'';g('temat').value=st.tem||'';
     g('uwagi').value=st.uw||'';g('narzut').value=st.n||'20';g('vat').value=st.v||'23';
+    g('wstep').value=st.wst||'';g('dodtytul').value=st.dt||'';g('dodtresc').value=st.dtr||'';
+    [g('klient'),g('uwagi'),g('wstep'),g('dodtresc')].forEach(el=>el&&autoGrow(el));
     renderOferta();
   }catch(e){}
 }
@@ -954,6 +1035,8 @@ const rnd=()=>String(Math.floor(Math.random()*900)+100);
 const iso=d=>d.toISOString().split('T')[0];
 function fC(v){if(v==null)return 'na zap.';return v.toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+,)/g,'$1.');}
 function esc(s){return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''}
+function escNl(s){return esc(s).replace(/\n/g,'<br>')}
+function autoGrow(el){ el.style.height='auto'; el.style.height=(el.scrollHeight)+'px'; }
 function toast(msg){const t=g('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 
 document.addEventListener('DOMContentLoaded',init);
